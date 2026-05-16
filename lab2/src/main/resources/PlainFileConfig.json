@@ -1,0 +1,154 @@
+{
+  "recordTypes": [
+    {
+      "type": "MISSION_CREATED",
+      "target": "root",
+      "fields": [
+        { "index": 1, "targetKey": "missionId" },
+        { "index": 2, "targetKey": "date" },
+        { "index": 3, "targetKey": "location" }
+      ]
+    },
+    {
+      "type": "CURSE_DETECTED",
+      "target": "object",
+      "objectKey": "curse",
+      "fields": [
+        { "index": 1, "targetKey": "name" },
+        { "index": 2, "targetKey": "threatLevel" }
+      ]
+    },
+    {
+      "type": "SORCERER_ASSIGNED",
+      "target": "list",
+      "listKey": "sorcerers",
+      "fields": [
+        { "index": 1, "targetKey": "name" },
+        { "index": 2, "targetKey": "rank" }
+      ]
+    },
+    {
+      "type": "TECHNIQUE_USED",
+      "target": "list",
+      "listKey": "techniques",
+      "fields": [
+        { "index": 1, "targetKey": "name" },
+        { "index": 2, "targetKey": "type" },
+        { "index": 3, "targetKey": "owner" },
+        { "index": 4, "targetKey": "damage", "type": "double" }
+      ]
+    },
+    {
+      "type": "TIMELINE_EVENT",
+      "target": "list",
+      "listKey": "operationTimeLine",
+      "fields": [
+        { "index": 1, "targetKey": "timestamp" },
+        { "index": 2, "targetKey": "type" },
+        { "index": 3, "targetKey": "description" }
+      ]
+    },
+    {
+      "type": "ENEMY_ACTIVITY_BASE",
+      "target": "object",
+      "objectKey": "enemyActivity",
+      "fields": [
+        { "index": 1, "targetKey": "behaviorType" },
+        { "index": 2, "targetKey": "mobility" },
+        { "index": 3, "targetKey": "escalationRisk" }
+      ]
+    },
+    {
+      "type": "ENEMY_ACTION",
+      "target": "multi-list",
+      "mappings": [
+        { "listKey": "enemyActivity.targetPriority", "index": 1, "isDirectValue": true },
+        { "listKey": "enemyActivity.attackPatterns", "index": 2, "isDirectValue": true }
+      ]
+    },
+    {
+      "type": "ENVIRONMENT_CONDITIONS",
+      "target": "object",
+      "objectKey": "environmentConditions",
+      "fields": [
+        { "index": 1, "targetKey": "weather" },
+        { "index": 2, "targetKey": "timeOfDay" },
+        { "index": 3, "targetKey": "visibility" },
+        { "index": 4, "targetKey": "cursedEnergyDensity", "type": "double" }
+      ]
+    },
+    {
+      "type": "CIVILIAN_IMPACT",
+      "target": "keyValuePairs",
+      "objectKey": "civilianImpact"
+    },
+    {
+      "type": "ECONOMIC_ASSESSMENT",
+      "target": "keyValuePairs",
+      "objectKey": "economicAssessment"
+    },
+    {
+      "type": "MISSION_RESULT",
+      "target": "root",
+      "fields": [
+        { "index": 1, "targetKey": "outcome" },
+        { "index": 2, "targetKey": "damageCost", "type": "double", "valuePrefix": "damageCost=" }
+      ]
+    },
+    {
+      "type": "OPERATION_TAG",
+      "target": "list",
+      "listKey": "operationTags",
+      "fields": [
+        { "index": 1, "targetKey": "value", "isDirectValue": true }
+      ]
+    },
+    {
+      "type": "SUPPORT_UNIT",
+      "target": "list",
+      "listKey": "supportUnits",
+      "fields": [
+        { "index": 1, "targetKey": "value", "isDirectValue": true }
+      ]
+    },
+    {
+      "type": "RECOMMENDATION",
+      "target": "list",
+      "listKey": "recommendations",
+      "fields": [
+        { "index": 1, "targetKey": "value", "isDirectValue": true }
+      ]
+    },
+    {
+      "type": "ARTIFACT_RECOVERED",
+      "target": "list",
+      "listKey": "artifactsRecovered",
+      "fields": [
+        { "index": 1, "targetKey": "value", "isDirectValue": true }
+      ]
+    },
+    {
+      "type": "EVACUATION_ZONE",
+      "target": "list",
+      "listKey": "evacuationZones",
+      "fields": [
+        { "index": 1, "targetKey": "value", "isDirectValue": true }
+      ]
+    },
+    {
+      "type": "STATUS_EFFECT",
+      "target": "list",
+      "listKey": "statusEffects",
+      "fields": [
+        { "index": 1, "targetKey": "value", "isDirectValue": true }
+      ]
+    },
+    {
+      "type": "NOTES",
+      "target": "root",
+      "fields": [
+        { "index": 1, "targetKey": "notes" }
+      ]
+    }
+  ]
+}

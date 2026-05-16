@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архив миссий — Токийский магический колледж</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f6f9; font-family: 'Segoe UI', Roboto, system-ui; }
+        .container { max-width: 1400px; margin-top: 2rem; margin-bottom: 2rem; }
+        .card-header { font-weight: 600; }
+        .table-wrapper { overflow-x: auto; border-radius: 0.5rem; background: white; }
+        .table { min-width: 1000px; font-size: 0.85rem; margin-bottom: 0; }
+        .table th { background-color: #f8f9fc; white-space: nowrap; }
+        .table td { vertical-align: middle; white-space: nowrap; }
+        .badge-outcome { font-size: 0.75rem; }
+        .btn-sm { white-space: nowrap; }
+        .filter-form .form-control, .filter-form .form-select { font-size: 0.85rem; }
+        footer { text-align: center; margin-top: 2rem; color: #6c757d; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white py-3">
+            <h3 class="mb-0">Архивный хаб памяти</h3>
+            <small class="text-white-50">Токийский магический колледж — единая система хранения миссий</small>
+        </div>
+        <div class="card-body">
+            <!-- TABS -->
+            <ul class="nav nav-tabs mb-4" id="missionTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="archive-tab" data-bs-toggle="tab" data-bs-target="#archive" type="button" role="tab">Архив миссий</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="report-tab" data-bs-toggle="tab" data-bs-target="#filter" type="button" role="tab">Параметры отчёта</button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- Вкладка 1: АРХИВ + загрузка -->
+                <div class="tab-pane fade show active" id="archive" role="tabpanel">
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <div class="row g-3 align-items-end">
+                                <div class="col">
+                                    <label class="form-label">Загрузить файл миссии (JSON, XML, TXT, YAML, Plain)</label>
+                                    <input type="file" class="form-control" id="fileInput" accept=".json,.xml,.txt,.yaml,.yml,application/json,text/xml,text/plain,application/x-yaml">
+                                </div>
+                                <div class="col-auto">
+                                    <button id="uploadBtn" class="btn btn-success">Загрузить</button>
+                                </div>
+                            </div>
+                            <div id="uploadResult" class="mt-3"></div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Последние версии миссий</h5>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="loadArchiveMissions()">⟳ Обновить</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="table table-hover align-middle" id="archiveTable">
+                            <thead>
+                                <tr>
+                                    <th>Действия</th>
+                                    <th>ID</th><th>Дата</th><th>Локация</th><th>Исход</th><th>Ущерб (¥)</th>
+                                    <th>Проклятие</th><th>Уровень</th><th>Колдуны</th><th>Техники</th><th>Тэги</th>
+                                </tr>
+                            </thead>
+                            <tbody id="archiveTableBody">
+                                <tr><td colspan="11" class="text-center">Загрузка...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Вкладка 2: ПАРАМЕТРЫ ОТЧЁТА (фильтрация) -->
+                <div class="tab-pane fade" id="filter" role="tabpanel">
+                    <div class="card bg-light mb-4">
+                        <div class="card-body filter-form">
+                            <div class="row g-3">
+                                <div class="col-md-2">
+                                    <label class="form-label">Дата от</label>
+                                    <input type="date" class="form-control" id="filterStartDate">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Дата до</label>
+                                    <input type="date" class="form-control" id="filterEndDate">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Локация</label>
+                                    <input type="text" class="form-control" id="filterLocation" placeholder="часть названия">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Исход</label>
+                                    <select class="form-select" id="filterOutcome">
+                                        <option value="">Все</option>
+                                        <option value="SUCCESS">SUCCESS</option>
+                                        <option value="FAILURE">FAILURE</option>
+                                        <option value="PARTIAL_SUCCESS">PARTIAL_SUCCESS</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Уровень проклятия</label>
+                                    <select class="form-select" id="filterThreatLevel">
+                                        <option value="">Все</option>
+                                        <option value="SPECIAL_GRADE">SPECIAL_GRADE</option>
+                                        <option value="GRADE_1">GRADE_1</option>
+                                        <option value="GRADE_2">GRADE_2</option>
+                                        <option value="GRADE_3">GRADE_3</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 d-flex align-items-end">
+                                    <button class="btn btn-primary w-100" id="applyFilterBtn">Применить фильтр</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h5 class="mb-2">Результаты фильтрации</h5>
+                    <div class="table-wrapper">
+                        <table class="table table-bordered align-middle" id="filteredMissionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Действия</th>
+                                    <th>ID</th><th>Дата</th><th>Локация</th><th>Исход</th><th>Ущерб (¥)</th>
+                                    <th>Проклятие</th><th>Уровень</th><th>Колдуны</th><th>Техники</th><th>Тэги</th>
+                                </tr>
+                            </thead>
+                            <tbody id="filteredTableBody">
+                                <tr><td colspan="11" class="text-center text-muted">Примените фильтр, чтобы увидеть список миссий</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>Архивная система — версия 2.0 (веб-хаб)</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // --- общие утилиты ---
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function formatNumber(value) {
+        if (value == null) return '0';
+        return Number(value).toLocaleString();
+    }
+
+    function formatSorcerers(sorcerers) {
+        if (!sorcerers || sorcerers.length === 0) return '—';
+        return sorcerers.map(s => s.name).join(', ');
+    }
+
+    function formatTechniques(techniques) {
+        if (!techniques || techniques.length === 0) return '—';
+        const names = techniques.map(t => t.name);
+        let out = names.slice(0, 3).join(', ');
+        if (names.length > 3) out += '…';
+        return out;
+    }
+
+    function formatTags(tags) {
+        if (!tags || tags.length === 0) return '—';
+        let out = tags.slice(0, 3).join(', ');
+        if (tags.length > 3) out += '…';
+        return out;
+    }
+
+    // ---- загрузка архива (все последние версии) ----
+    async function loadArchiveMissions() {
+        const tbody = document.getElementById('archiveTableBody');
+        tbody.innerHTML = '<tr><td colspan="11" class="text-center">Загрузка...</td></tr>';
+        try {
+            const response = await fetch('/api/missions');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const missions = await response.json();
+            if (!missions.length) {
+                tbody.innerHTML = '<tr><td colspan="11" class="text-center">Нет загруженных миссий</td></tr>';
+                return;
+            }
+            let html = '';
+            for (const m of missions) {
+                const curseName = m.curse ? m.curse.name : '—';
+                const curseLevel = m.curse ? m.curse.threatLevel : '—';
+                html += `<tr>
+                    <td><button class="btn btn-sm btn-outline-info report-btn" data-id="${escapeHtml(m.missionId)}">Отчёт</button></td>
+                    <td><strong>${escapeHtml(m.missionId)}</strong></td>
+                    <td>${m.date || '—'}</td>
+                    <td>${escapeHtml(m.location) || '—'}</td>
+                    <td><span class="badge bg-secondary badge-outcome">${escapeHtml(m.outcome) || '—'}</span></td>
+                    <td class="text-end">${formatNumber(m.damageCost)}</td>
+                    <td>${escapeHtml(curseName)}</td>
+                    <td>${escapeHtml(curseLevel)}</td>
+                    <td>${escapeHtml(formatSorcerers(m.sorcerers))}</td>
+                    <td>${escapeHtml(formatTechniques(m.techniques))}</td>
+                    <td>${escapeHtml(formatTags(m.operationTags))}</td>
+                </tr>`;
+            }
+            tbody.innerHTML = html;
+            document.querySelectorAll('#archiveTableBody .report-btn').forEach(btn => {
+                btn.addEventListener('click', () => showReport(btn.getAttribute('data-id')));
+            });
+        } catch (err) {
+            console.error(err);
+            tbody.innerHTML = `<tr><td colspan="11" class="text-danger text-center">Ошибка загрузки: ${err.message}</td></tr>`;
+        }
+    }
+
+    // ---- фильтрация для вкладки "Параметры отчёта" ----
+    async function loadFilteredMissions() {
+        const filter = {
+            startDate: document.getElementById('filterStartDate').value || null,
+            endDate: document.getElementById('filterEndDate').value || null,
+            location: document.getElementById('filterLocation').value || null,
+            outcome: document.getElementById('filterOutcome').value || null,
+            threatLevel: document.getElementById('filterThreatLevel').value || null
+        };
+        const tbody = document.getElementById('filteredTableBody');
+        tbody.innerHTML = '<tr><td colspan="11" class="text-center">Применяем фильтр...</td></tr>';
+        try {
+            const response = await fetch('/api/missions/filter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(filter)
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const missions = await response.json();
+            if (!missions.length) {
+                tbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted">Миссии по заданным критериям не найдены</td></tr>';
+                return;
+            }
+            let html = '';
+            for (const m of missions) {
+                const curseName = m.curse ? m.curse.name : '—';
+                const curseLevel = m.curse ? m.curse.threatLevel : '—';
+                html += `<tr>
+                    <td><button class="btn btn-sm btn-outline-info report-filter-btn" data-id="${escapeHtml(m.missionId)}">Отчёт</button></td>
+                    <td><strong>${escapeHtml(m.missionId)}</strong></td>
+                    <td>${m.date || '—'}</td>
+                    <td>${escapeHtml(m.location) || '—'}</td>
+                    <td><span class="badge bg-secondary">${escapeHtml(m.outcome) || '—'}</span></td>
+                    <td class="text-end">${formatNumber(m.damageCost)}</td>
+                    <td>${escapeHtml(curseName)}</td>
+                    <td>${escapeHtml(curseLevel)}</td>
+                    <td>${escapeHtml(formatSorcerers(m.sorcerers))}</td>
+                    <td>${escapeHtml(formatTechniques(m.techniques))}</td>
+                    <td>${escapeHtml(formatTags(m.operationTags))}</td>
+                </tr>`;
+            }
+            tbody.innerHTML = html;
+            document.querySelectorAll('#filteredTableBody .report-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => showReport(btn.getAttribute('data-id')));
+            });
+        } catch (err) {
+            console.error(err);
+            tbody.innerHTML = `<tr><td colspan="11" class="text-danger text-center">Ошибка фильтрации: ${err.message}</td></tr>`;
+        }
+    }
+
+    // ---- показ отчёта в новой вкладке ----
+    async function showReport(missionId) {
+        try {
+            const response = await fetch(`/api/missions/${encodeURIComponent(missionId)}/report`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const html = await response.text();
+            const win = window.open();
+            win.document.write(html);
+            win.document.close();
+        } catch (err) {
+            alert('Не удалось загрузить отчёт: ' + err.message);
+        }
+    }
+
+    // ---- загрузка файла миссии ----
+    async function uploadMission() {
+        const fileInput = document.getElementById('fileInput');
+        const file = fileInput.files[0];
+        if (!file) {
+            showUploadResult('Выберите файл', 'danger');
+            return;
+        }
+        const formData = new FormData();
+        formData.append('file', file);
+        const uploadBtn = document.getElementById('uploadBtn');
+        const originalText = uploadBtn.innerHTML;
+        uploadBtn.disabled = true;
+        uploadBtn.innerHTML = 'Загрузка...';
+        try {
+            const response = await fetch('/api/missions', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            if (response.ok) {
+                showUploadResult(`Миссия "${data.missionId}" успешно загружена`, 'success');
+                loadArchiveMissions();     // обновить архив
+                fileInput.value = '';
+            } else {
+                showUploadResult(`Ошибка: ${data.error || 'Неизвестная ошибка'}`, 'danger');
+            }
+        } catch (err) {
+            showUploadResult(`Ошибка соединения: ${err.message}`, 'danger');
+        } finally {
+            uploadBtn.disabled = false;
+            uploadBtn.innerHTML = originalText;
+        }
+    }
+
+    function showUploadResult(message, type) {
+        const div = document.getElementById('uploadResult');
+        div.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                            ${message}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                         </div>`;
+        setTimeout(() => {
+            const alert = div.querySelector('.alert');
+            if (alert) alert.remove();
+        }, 5000);
+    }
+
+    // ---- инициализация ----
+    document.addEventListener('DOMContentLoaded', () => {
+        loadArchiveMissions();
+        document.getElementById('uploadBtn').addEventListener('click', uploadMission);
+        document.getElementById('applyFilterBtn').addEventListener('click', loadFilteredMissions);
+    });
+</script>
+</body>
+</html>
