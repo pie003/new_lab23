@@ -21,6 +21,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         .btn-sm { white-space: nowrap; }
         .filter-form .form-control, .filter-form .form-select { font-size: 0.85rem; }
         footer { text-align: center; margin-top: 2rem; color: #6c757d; font-size: 0.8rem; }
+        .modal-content pre { white-space: pre-wrap; font-family: monospace; background: #f8f9fa; padding: 1rem; border-radius: 0.5rem; }
+        .modal-body { max-height: 70vh; overflow-y: auto; }
     </style>
 </head>
 <body>
@@ -143,6 +145,24 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <footer>Архивная система — версия 2.0 (веб-хаб)</footer>
 </div>
 
+<!-- Модальное окно для отображения отчёта -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reportModalLabel">Отчёт по миссии</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body" id="reportModalBody">
+                <div class="text-center">Загрузка отчёта...</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     // --- общие утилиты ---
@@ -212,9 +232,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 </tr>`;
             }
             tbody.innerHTML = html;
-            document.querySelectorAll('#archiveTableBody .report-btn').forEach(btn => {
-                btn.addEventListener('click', () => showReport(btn.getAttribute('data-id')));
-            });
+            attachReportButtonEvents();
         } catch (err) {
             console.error(err);
             tbody.innerHTML = `<tr><td colspan="11" class="text-danger text-center">Ошибка загрузки: ${err.message}</td></tr>`;
@@ -263,27 +281,47 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 </tr>`;
             }
             tbody.innerHTML = html;
-            document.querySelectorAll('#filteredTableBody .report-filter-btn').forEach(btn => {
-                btn.addEventListener('click', () => showReport(btn.getAttribute('data-id')));
-            });
+            attachFilterReportButtonEvents();
         } catch (err) {
             console.error(err);
             tbody.innerHTML = `<tr><td colspan="11" class="text-danger text-center">Ошибка фильтрации: ${err.message}</td></tr>`;
         }
     }
 
-    // ---- показ отчёта в новой вкладке ----
+    // ---- показ отчёта в модальном окне ----
     async function showReport(missionId) {
+        const modalBody = document.getElementById('reportModalBody');
+        modalBody.innerHTML = '<div class="text-center">Загрузка отчёта...</div>';
+        const modal = new bootstrap.Modal(document.getElementById('reportModal'));
+        modal.show();
         try {
             const response = await fetch(`/api/missions/${encodeURIComponent(missionId)}/report`);
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const html = await response.text();
-            const win = window.open();
-            win.document.write(html);
-            win.document.close();
+            const text = await response.text();
+            // Отображаем отчёт как есть, сохраняя форматирование
+            modalBody.innerHTML = `<pre>${escapeHtml(text)}</pre>`;
         } catch (err) {
-            alert('Не удалось загрузить отчёт: ' + err.message);
+            modalBody.innerHTML = `<div class="alert alert-danger">Не удалось загрузить отчёт: ${err.message}</div>`;
         }
+    }
+
+    // Привязка событий к кнопкам на архиве
+    function attachReportButtonEvents() {
+        document.querySelectorAll('#archiveTableBody .report-btn').forEach(btn => {
+            btn.removeEventListener('click', reportHandler);
+            btn.addEventListener('click', reportHandler);
+        });
+    }
+    function attachFilterReportButtonEvents() {
+        document.querySelectorAll('#filteredTableBody .report-filter-btn').forEach(btn => {
+            btn.removeEventListener('click', reportHandler);
+            btn.addEventListener('click', reportHandler);
+        });
+    }
+    function reportHandler(event) {
+        const btn = event.currentTarget;
+        const missionId = btn.getAttribute('data-id');
+        showReport(missionId);
     }
 
     // ---- загрузка файла миссии ----
