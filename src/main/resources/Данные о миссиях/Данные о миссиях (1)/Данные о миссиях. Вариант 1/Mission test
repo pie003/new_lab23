@@ -1,0 +1,37 @@
+MISSION_CREATED|M-2025-005|2025-03-15|Россия, район Сибуя
+CURSE_DETECTED|Проклятие зеркального лабиринта|SPECIAL_GRADE
+SORCERER_ASSIGNED|Годзё Сатору|SPECIAL_GRADE
+SORCERER_ASSIGNED|Итадори Юдзи|GRADE_1
+SORCERER_ASSIGNED|Кугисаки Нобара|GRADE_2
+TECHNIQUE_USED|Бесконечность|INNATE|Годзё Сатору|9800000
+TECHNIQUE_USED|Чёрная вспышка|INNATE|Итадори Юдзи|750000
+TECHNIQUE_USED|Соломенная кукла|INNATE|Кугисаки Нобара|250000
+ECONOMIC_ASSESSMENT|totalDamageCost=12500000|infrastructureDamage=7200000|commercialDamage=3800000|transportDamage=1500000|recoveryEstimateDays=45|insuranceCovered=true
+CIVILIAN_IMPACT|evacuated=3200|injured=47|missing=3|publicExposureRisk=HIGH
+ENEMY_ACTIVITY_BASE|TERRITORIAL_AMBUSH|VERY_HIGH|CRITICAL
+ENEMY_TARGET_PRIORITY|CIVILIANS
+ENEMY_TARGET_PRIORITY|ASSISTANCE_TEAMS
+ENEMY_ATTACK_PATTERN|атака из отражений зеркал
+ENEMY_ATTACK_PATTERN|имитация криков о помощи
+ENEMY_ATTACK_PATTERN|засада в слепых зонах
+ENVIRONMENT_CONDITIONS|CLEAR|NIGHT|MODERATE|94.7
+TIMELINE_EVENT|2025-03-15T19:30:00|START|Прибытие на место
+TIMELINE_EVENT|2025-03-15T20:15:00|ENGAGEMENT|Первое столкновение с проклятием
+TIMELINE_EVENT|2025-03-15T21:45:00|EVACUATION|Эвакуация гражданских завершена
+TIMELINE_EVENT|2025-03-15T22:30:00|END|Проклятие уничтожено
+OPERATION_TAG|НОЧНАЯ_ОПЕРАЦИЯ
+OPERATION_TAG|ВЫСОКИЙ_РИСК
+OPERATION_TAG|СПЕЦРАЗРЕШЕНИЕ
+SUPPORT_UNIT|ТОКИЙСКАЯ_ПОЛИЦИЯ
+SUPPORT_UNIT|МАГИЧЕСКИЙ_МЕДПЕРСОНАЛ
+SUPPORT_UNIT|ГРУППА_ПРИКРЫТИЯ
+RECOMMENDATION|Усилить контроль за зеркальными поверхностями в городе
+RECOMMENDATION|Разработать средства защиты от иллюзий
+RECOMMENDATION|Увеличить частоту патрулирования в коммерческих зонах
+ARTIFACT_RECOVERED|Осколок зеркала проклятия
+ARTIFACT_RECOVERED|Амулет ложного отражения
+EVACUATION_ZONE|Зона_1_Сибуя_Кроссинг
+EVACUATION_ZONE|Зона_2_Станция_Сибуя
+STATUS_EFFECT|ПОВЫШЕННАЯ_ПЛОТНОСТЬ_ЭНЕРГИИ
+STATUS_EFFECT|ВРЕМЕННОЕ_ИСКАЖЕНИЕ_ВОСПРИЯТИЯ
+NOTES|Миссия признана успешной, несмотря на значительный ущерб инфраструктуре. Рекомендовано наградить всех участников.

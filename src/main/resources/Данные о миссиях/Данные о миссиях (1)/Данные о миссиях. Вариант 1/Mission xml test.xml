@@ -1,0 +1,142 @@
+<mission>
+    <missionId>M-2025-002</missionId>
+    <date>2025-03-15</date>
+    <location>Токио, район Сибуя</location>
+    <outcome>SUCCESS</outcome>
+    <damageCost>12500000</damageCost>
+
+    <curse>
+        <name>Проклятие зеркального лабиринта</name>
+        <threatLevel>SPECIAL_GRADE</threatLevel>
+    </curse>
+
+    <sorcerers>
+        <sorcerer>
+            <name>Годзё Сатору</name>
+            <rank>SPECIAL_GRADE</rank>
+        </sorcerer>
+        <sorcerer>
+            <name>Итадори Юдзи</name>
+            <rank>GRADE_1</rank>
+        </sorcerer>
+        <sorcerer>
+            <name>Кугисаки Нобара</name>
+            <rank>GRADE_2</rank>
+        </sorcerer>
+    </sorcerers>
+
+    <techniques>
+        <technique>
+            <name>Бесконечность</name>
+            <type>INNATE</type>
+            <owner>Годзё Сатору</owner>
+            <damage>9800000</damage>
+        </technique>
+        <technique>
+            <name>Чёрная вспышка</name>
+            <type>INNATE</type>
+            <owner>Итадори Юдзи</owner>
+            <damage>750000</damage>
+        </technique>
+        <technique>
+            <name>Соломенная кукла</name>
+            <type>INNATE</type>
+            <owner>Кугисаки Нобара</owner>
+            <damage>250000</damage>
+        </technique>
+    </techniques>
+
+    <economicAssessment>
+        <totalDamageCost>12500000</totalDamageCost>
+        <infrastructureDamage>7200000</infrastructureDamage>
+        <commercialDamage>3800000</commercialDamage>
+        <transportDamage>1500000</transportDamage>
+        <recoveryEstimateDays>45</recoveryEstimateDays>
+        <insuranceCovered>true</insuranceCovered>
+    </economicAssessment>
+
+    <civilianImpact>
+        <evacuated>3200</evacuated>
+        <injured>47</injured>
+        <missing>3</missing>
+        <publicExposureRisk>HIGH</publicExposureRisk>
+    </civilianImpact>
+
+    <enemyActivity>
+        <behaviorType>TERRITORIAL_AMBUSH</behaviorType>
+        <targetPriority>CIVILIANS</targetPriority>
+        <targetPriority>ASSISTANCE_TEAMS</targetPriority>
+        <attackPatterns>
+            <pattern>атака из отражений зеркал</pattern>
+            <pattern>имитация криков о помощи</pattern>
+            <pattern>засада в слепых зонах</pattern>
+        </attackPatterns>
+        <mobility>VERY_HIGH</mobility>
+        <escalationRisk>CRITICAL</escalationRisk>
+    </enemyActivity>
+
+    <environmentConditions>
+        <weather>CLEAR</weather>
+        <timeOfDay>NIGHT</timeOfDay>
+        <visibility>MODERATE</visibility>
+        <cursedEnergyDensity>94.7</cursedEnergyDensity>
+    </environmentConditions>
+
+    <operationTimeLine>
+        <event>
+            <timestamp>2025-03-15T19:30:00</timestamp>
+            <type>START</type>
+            <description>Прибытие на место</description>
+        </event>
+        <event>
+            <timestamp>2025-03-15T20:15:00</timestamp>
+            <type>ENGAGEMENT</type>
+            <description>Первое столкновение с проклятием</description>
+        </event>
+        <event>
+            <timestamp>2025-03-15T21:45:00</timestamp>
+            <type>EVACUATION</type>
+            <description>Эвакуация гражданских завершена</description>
+        </event>
+        <event>
+            <timestamp>2025-03-15T22:30:00</timestamp>
+            <type>END</type>
+            <description>Проклятие уничтожено</description>
+        </event>
+    </operationTimeLine>
+
+    <operationTags>
+        <tag>НОЧНАЯ_ОПЕРАЦИЯ</tag>
+        <tag>ВЫСОКИЙ_РИСК</tag>
+        <tag>СПЕЦРАЗРЕШЕНИЕ</tag>
+    </operationTags>
+
+    <supportUnits>
+        <unit>ТОКИЙСКАЯ_ПОЛИЦИЯ</unit>
+        <unit>МАГИЧЕСКИЙ_МЕДПЕРСОНАЛ</unit>
+        <unit>ГРУППА_ПРИКРЫТИЯ</unit>
+    </supportUnits>
+
+    <recommendations>
+        <rec>Усилить контроль за зеркальными поверхностями в городе</rec>
+        <rec>Разработать средства защиты от иллюзий</rec>
+        <rec>Увеличить частоту патрулирования в коммерческих зонах</rec>
+    </recommendations>
+
+    <artifactsRecovered>
+        <artifact>Осколок зеркала проклятия</artifact>
+        <artifact>Амулет ложного отражения</artifact>
+    </artifactsRecovered>
+
+    <evacuationZones>
+        <zone>Зона_1_Сибуя_Кроссинг</zone>
+        <zone>Зона_2_Станция_Сибуя</zone>
+    </evacuationZones>
+
+    <statusEffects>
+        <effect>ПОВЫШЕННАЯ_ПЛОТНОСТЬ_ЭНЕРГИИ</effect>
+        <effect>ВРЕМЕННОЕ_ИСКАЖЕНИЕ_ВОСПРИЯТИЯ</effect>
+    </statusEffects>
+
+    <notes>Миссия признана успешной, несмотря на значительный ущерб инфраструктуре. Рекомендовано наградить всех участников.</notes>
+</mission>

@@ -1,0 +1,100 @@
+{
+  "missionId": "M-2025-001",
+  "date": "2025-03-15",
+  "location": "Токио, район Сибуя",
+  "outcome": "SUCCESS",
+  "damageCost": 12500000,
+  "curse": {
+    "name": "Проклятие зеркального лабиринта",
+    "threatLevel": "SPECIAL_GRADE"
+  },
+  "sorcerers": [
+    { "name": "Годзё Сатору", "rank": "SPECIAL_GRADE" },
+    { "name": "Итадори Юдзи", "rank": "GRADE_1" },
+    { "name": "Кугисаки Нобара", "rank": "GRADE_2" }
+  ],
+  "techniques": [
+    {
+      "name": "Бесконечность",
+      "type": "INNATE",
+      "owner": "Годзё Сатору",
+      "damage": 9800000
+    },
+    {
+      "name": "Чёрная вспышка",
+      "type": "INNATE",
+      "owner": "Итадори Юдзи",
+      "damage": 750000
+    },
+    {
+      "name": "Соломенная кукла",
+      "type": "INNATE",
+      "owner": "Кугисаки Нобара",
+      "damage": 250000
+    }
+  ],
+  "economicAssessment": {
+    "totalDamageCost": 12500000,
+    "infrastructureDamage": 7200000,
+    "commercialDamage": 3800000,
+    "transportDamage": 1500000,
+    "recoveryEstimateDays": 45,
+    "insuranceCovered": true
+  },
+  "civilianImpact": {
+    "evacuated": 3200,
+    "injured": 47,
+    "missing": 3,
+    "publicExposureRisk": "HIGH"
+  },
+  "enemyActivity": {
+    "behaviorType": "TERRITORIAL_AMBUSH",
+    "targetPriority": ["CIVILIANS", "ASSISTANCE_TEAMS"],
+    "attackPatterns": [
+      "атака из отражений зеркал",
+      "имитация криков о помощи",
+      "засада в слепых зонах"
+    ],
+    "mobility": "VERY_HIGH",
+    "escalationRisk": "CRITICAL"
+  },
+  "environmentConditions": {
+    "weather": "CLEAR",
+    "timeOfDay": "NIGHT",
+    "visibility": "MODERATE",
+    "cursedEnergyDensity": 94.7
+  },
+  "operationTimeLine": [
+    {
+      "timestamp": "2025-03-15T19:30:00",
+      "type": "START",
+      "description": "Прибытие на место"
+    },
+    {
+      "timestamp": "2025-03-15T20:15:00",
+      "type": "ENGAGEMENT",
+      "description": "Первое столкновение с проклятием"
+    },
+    {
+      "timestamp": "2025-03-15T21:45:00",
+      "type": "EVACUATION",
+      "description": "Эвакуация гражданских завершена"
+    },
+    {
+      "timestamp": "2025-03-15T22:30:00",
+      "type": "END",
+      "description": "Проклятие уничтожено"
+    }
+  ],
+  "operationTags": ["НОЧНАЯ_ОПЕРАЦИЯ", "ВЫСОКИЙ_РИСК", "СПЕЦРАЗРЕШЕНИЕ"],
+  "supportUnits": ["ТОКИЙСКАЯ_ПОЛИЦИЯ", "МАГИЧЕСКИЙ_МЕДПЕРСОНАЛ", "ГРУППА_ПРИКРЫТИЯ"],
+  "recommendations": [
+    "Усилить контроль за зеркальными поверхностями в городе",
+    "Разработать средства защиты от иллюзий",
+    "Увеличить частоту патрулирования в коммерческих зонах"
+  ],
+  "artifactsRecovered": ["Осколок зеркала проклятия", "Амулет ложного отражения"],
+  "evacuationZones": ["Зона_1_Сибуя_Кроссинг", "Зона_2_Станция_Сибуя"],
+  "statusEffects": ["ПОВЫШЕННАЯ_ПЛОТНОСТЬ_ЭНЕРГИИ", "ВРЕМЕННОЕ_ИСКАЖЕНИЕ_ВОСПРИЯТИЯ"],
+  "notes": "Миссия признана успешной, несмотря на значительный ущерб инфраструктуре. Рекомендовано наградить всех участников."
+}
